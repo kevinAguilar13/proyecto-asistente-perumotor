@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios - Perumotor</title>
+
+  <!-- Ícono de la pestaña (Gestión de usuarios) -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2922/2922510.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/usuario.css">
+</head>
+<body>
+
+  <!-- Encabezado de página: título + botón a la derecha -->
+  <div class="page-header">
+    <h1>Gestión de Usuarios</h1>
+    <a href="/html/panel.html" class="btn_panel">← Volver al Panel</a>
+  </div>
+
+  <div class="main-container">
+
+    <div class="form-panel">
+      <h2 id="titulo-form">Crear Usuario</h2>
+
+      <input type="hidden" id="idUsuario">
+      <input type="text" id="ingreso" placeholder="Usuario">
+      <input type="text" id="nombre" placeholder="Nombre">
+      <input type="password" id="contrasena" placeholder="Contraseña">
+      <select id="rol">
+        <option value="admin">Admin</option>
+        <option value="asesor" selected>Asesor</option>
+      </select>
+      <select id="estado">
+        <option value="1" selected>Activo</option>
+        <option value="0">Inactivo</option>
+      </select>
+      <button id="guardar">Guardar</button>
+      <button id="cancelar">Cancelar</button>
+
+      <!-- Mensajes de notificación -->
+      <p id="mensaje"></p>
+    </div>
+
+    <div class="table-panel">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaUsuarios">
+        </tbody>
+      </table>
+    </div>
+    
+  </div> 
+
+  <script src="/js/usuario.js"></script>
+</body>
+</html>

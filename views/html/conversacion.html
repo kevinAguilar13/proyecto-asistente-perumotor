@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Conversaciones - Seguimiento</title>
+    <link rel="stylesheet" href="/css/conversacion.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2462/2462719.png">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Gestión de Conversaciones - Seguimiento</h1>
+                <div class="user-info">
+                    <span id="userName">Asesor/call-center</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- NUEVO BLOQUE: Título + botones a la derecha -->
+        <div class="usuarios-header">
+            <h1>Gestión de Usuarios</h1>
+            <div class="usuarios-buttons">
+                <a href="/html/panel.html" class="btn_panel">← Volver al Panel</a>
+            </div>
+        </div>
+        <!-- FIN BLOQUE NUEVO -->
+
+        <main>
+            <!-- Lista de Conversaciones -->
+            <section id="listaConversaciones" class="section-active">
+                <div class="filtros-container">
+                    <h3>Filtros de Búsqueda</h3>
+                    <div class="filtros-grid">
+                        <div class="filtro-group">
+                            <label for="filtroPlaca">Placa del Vehículo</label>
+                            <input type="text" id="filtroPlaca" placeholder="Ej: ABC123">
+                        </div>
+                        <div class="filtro-group">
+                            <label for="filtroEstado">Estado</label>
+                            <select id="filtroEstado">
+                                <option value="">Todos los estados</option>
+                                <option value="En revisión">En revisión</option>
+                                <option value="En seguimiento">En seguimiento</option>
+                                <option value="Finalizado">Finalizado</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label for="filtroCiudad">Ciudad</label>
+                            <input type="text" id="filtroCiudad" placeholder="Ej: Lima">
+                        </div>
+                        <div class="filtro-group">
+                            <label for="filtroProblema">Problema</label>
+                            <input type="text" id="filtroProblema" placeholder="Palabra clave">
+                        </div>
+                        <div class="filtro-group">
+                            <label>&nbsp;</label>
+                            <button id="aplicarFiltros" class="btn btn-primary">Aplicar Filtros</button>
+                        </div>
+                        <div class="filtro-group">
+                            <label>&nbsp;</label>
+                            <button id="limpiarFiltros" class="btn btn-secondary">Limpiar Filtros</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Lista de Conversaciones</h2>
+                    <div>
+                        <button id="refreshBtn" class="btn btn-primary">Actualizar Lista</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="tablaConversaciones">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Problema</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyConversaciones">
+                            <tr>
+                                <td colspan="8" class="loading">Cargando conversaciones...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Detalles de Conversación -->
+            <section id="detalleConversacion" class="section-hidden">
+                <div class="section-header">
+                    <h2>Detalles de la Conversación</h2>
+                    <button id="volverListaBtn" class="btn btn-secondary">← Volver a la Lista</button>
+                </div>
+                
+                <div class="detalle-container">
+                    <!-- Información del Vehículo -->
+                    <div class="info-card">
+                        <h3>Información del Vehículo</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Placa:</strong>
+                                <span id="detallePlaca">-</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Marca:</strong>
+                                <span id="detalleMarca">-</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Modelo:</strong>
+                                <span id="detalleModelo">-</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Año:</strong>
+                                <span id="detalleAnio">-</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Color:</strong>
+                                <span id="detalleColor">-</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Teléfono:</strong>
+                                <span id="detalleTelefono">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Descripción del Asesor -->
+                    <div class="info-card">
+                        <h3>Descripción del Problema</h3>
+                        <textarea id="descripcionInput" placeholder="Ingrese una descripción breve del problema reportado por el cliente..."></textarea>
+                        <button id="guardarDescripcionBtn" class="btn btn-primary" style="margin-top: 1rem;">Guardar Descripción</button>
+                    </div>
+
+                    <!-- Historial del Chat (PREVIEW) -->
+                    <div class="info-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3>Historial del Chat</h3>
+                            <button id="abrirChatCompleto" class="btn btn-primary">
+                                Ver Chat Completo 
+                                <span id="contadorMensajes" class="chat-count">0</span>
+                            </button>
+                        </div>
+                        <div id="chatPreview" class="chat-preview">
+                            <div class="loading">Cargando preview del chat...</div>
+                        </div>
+                    </div>
+
+                    <!-- Seguimientos -->
+                    <div class="info-card">
+                        <div class="seguimiento-header">
+                            <h3>Seguimientos Realizados</h3>
+                            <button id="nuevoSeguimientoBtn" class="btn btn-primary">Nuevo Seguimiento</button>
+                        </div>
+                        <div id="listaSeguimientos">
+                            <div class="loading">Cargando seguimientos...</div>
+                        </div>
+                    </div>
+
+                    <!-- Acciones Finales -->
+                    <div class="acciones-finales">
+                        <button id="finalizarBtn" class="btn btn-danger">Finalizar Conversación</button>
+                        <button id="enSeguimientoBtn" class="btn btn-success">Mantener en Seguimiento</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modal para Nuevo Seguimiento -->
+            <div id="modalSeguimiento" class="modal">
+                <div class="modal-content">
+                    <h3>Nuevo Seguimiento</h3>
+                    <form id="formSeguimiento">
+                        <div class="form-group">
+                            <label>Tipo de Seguimiento:</label>
+                            <select id="tipoSeguimiento" required>
+                                <option value="">Seleccionar tipo...</option>
+                                <option value="llamada">Llamada Telefónica</option>
+                                <option value="whatsapp">WhatsApp</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="descripcionSeguimiento" placeholder="Describa lo conversado con el cliente, acuerdos, próximos pasos..." required rows="5"></textarea>
+                        </div>
+                        <div class="modal-buttons">
+                            <button type="button" id="cancelarSeguimientoBtn" class="btn btn-secondary">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar Seguimiento</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Modal para Chat Completo - Estilo WhatsApp -->
+            <div id="modalChatCompleto" class="chat-modal">
+                <div class="chat-modal-content">
+                    <div class="chat-modal-header">
+                        <h3>💬 Chat - Vehículo: <span id="chatPlaca">-</span></h3>
+                        <button id="cerrarChatCompleto" class="btn btn-outline" style="color: white; border-color: white;">✕ Cerrar</button>
+                    </div>
+                    <div class="chat-modal-body">
+                        <div id="chatCompleto" class="chat-messages">
+                            <div class="loading">Cargando mensajes...</div>
+                        </div>
+                    </div>
+                    <div class="chat-modal-footer">
+                        <div style="text-align: center; color: #666; font-size: 0.9rem;">
+                            💬 Total de mensajes: <span id="totalMensajes">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/conversacion.js"></script>
+</body>
+</html>

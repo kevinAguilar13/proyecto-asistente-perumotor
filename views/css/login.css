@@ -1,0 +1,120 @@
+/* ==== ICONO ENCIMA DE PERUMOTOR ==== */
+.login-container h2::before {
+  content: "";
+  display: block;
+  width: 90px;                   /* tamaño más generoso */
+  height: 90px;
+  margin: 0 auto 18px;           /* centra y deja espacio con el texto */
+  background: url("https://img.icons8.com/?size=100&id=11219&format=png&color=ffffff") 
+              no-repeat center;
+  background-size: 70%;          /* evita que “toque” los bordes */
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));  /* sombra sutil para resaltar */
+}
+
+/* ==== RESET BÁSICO ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* ==== FONDO Y CENTRADO ==== */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f0f23, #1a1a3d);
+  color: #fff;
+}
+
+/* ==== CONTENEDOR LOGIN ==== */
+.login-container {
+  background-color: #16162e;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ==== TÍTULO Y TEXTO ==== */
+.login-container h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.login-container p {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+/* ==== INPUTS ==== */
+.login-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1f1f3d;
+  color: #fff;
+  font-size: 14px;
+}
+.login-container input::placeholder {
+  color: #888;
+}
+
+/* ==== BOTÓN ==== */
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #147bff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.login-container button:hover {
+  background-color: #0f61d1;
+}
+
+/* ==== MENSAJE ==== */
+#mensaje {
+  margin-top: 15px;
+  color: burlywood;
+  font-size: 14px;
+}
+.btn-bot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
+  text-decoration: none;
+  background: linear-gradient(145deg, #1e293b, #334155);
+  color: #38bdf8;
+  border-radius: 50%;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+  transition: all 0.3s ease;
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  cursor: pointer;
+}
+
+.btn-bot:hover {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  color: #22d3ee;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 16px rgba(34, 211, 238, 0.4);
+}
+
+.btn-bot:active {
+  transform: scale(0.95);
+}

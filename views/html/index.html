@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bot Mecánico</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/index.css" />
+</head>
+
+<body>
+  <!-- TÍTULO SUPERIOR -->
+  <header class="main-title">
+    <h1>🤖 Asistente Mecánico Virtual</h1>
+    <p>Experto en diagnósticos automotrices</p>
+  </header>
+
+  <!-- CONTENEDOR BOOTSTRAP -->
+  <div class="container-fluid px-0">
+    <div class="row g-0 main-container-bs">
+
+      <!-- LATERAL IZQUIERDO (oculto en móvil/tablet) -->
+      <aside class="col-lg-3 d-none d-lg-block side-image left">
+        <div class="overlay">
+          <div class="icon">🔧</div>
+          <p>Herramientas<br>Profesionales</p>
+        </div>
+      </aside>
+
+      <!-- CHAT CENTRAL -->
+      <main class="col-12 col-lg-6 chat-app">
+
+        <div class="chat-header">
+          <div class="chat-user w-100">
+            <div class="avatar">PM</div>
+
+            <div class="info">
+              <div class="title">Perumotor</div>
+              <div class="status" id="status">en línea</div>
+            </div>
+
+            <!-- reloj + login a la derecha -->
+            <div class="ms-auto d-flex align-items-center gap-2">
+              <div class="clock" id="clock">--:--</div>
+              <a href="/html/login.html" class="btn-login" title="Iniciar sesión" aria-label="Iniciar sesión">🔐</a>
+            </div>
+          </div>
+        </div>
+
+        <section id="chat" class="chat-body" aria-live="polite"></section>
+
+        <form id="form" class="chat-input" autocomplete="off">
+          <input
+            id="input"
+            type="text"
+            class="form-control"
+            placeholder="Describe el problema de tu vehículo..."
+          />
+          <button id="send" type="submit" class="btn-send" aria-label="Enviar">➤</button>
+        </form>
+
+      </main>
+
+      <!-- LATERAL DERECHO (oculto en móvil/tablet) -->
+      <aside class="col-lg-3 d-none d-lg-block side-image right">
+        <div class="overlay">
+          <div class="icon">⚙️</div>
+          <p>Diagnóstico<br>de Motor</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (recomendado) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="/js/index.js"></script>
+</body>
+</html>

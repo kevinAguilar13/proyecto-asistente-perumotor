@@ -1,0 +1,77 @@
+:root{
+  --primary:#4A6FA5;
+  --primary-10: rgba(74,111,165,0.10);
+  --primary-16: rgba(74,111,165,0.16);
+  --border: rgba(15, 23, 42, 0.10);
+  --shadow: 0 10px 25px rgba(2, 6, 23, 0.08);
+}
+
+.topbar{
+  background: var(--primary) !important;
+}
+
+.brand-dot{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.25);
+}
+
+.card-soft{
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.badge-soft{
+  background: var(--primary-10);
+  color: var(--primary);
+  border: 1px solid rgba(74,111,165,0.35);
+  font-weight: 700;
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 12px;
+  align-items:center;
+  color:#64748b;
+  font-size: 13px;
+}
+
+.legend span{
+  display:inline-flex;
+  align-items:center;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  display:inline-block;
+  margin-right:8px;
+}
+
+/* Tamaño de charts */
+.canvasBox{
+  height: 320px;
+}
+
+canvas{
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Botón topbar */
+.navbar-dark .btn-outline-light{
+  border-width: 1px;
+}
+.navbar-dark .btn-outline-light:hover{
+  background: rgba(255,255,255,0.18);
+}
+
+/* Responsive: en móvil baja altura del chart */
+@media (max-width: 992px){
+  .canvasBox{ height: 290px; }
+}

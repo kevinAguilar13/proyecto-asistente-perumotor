@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Perumotor - Asesor Mecánico</title>
+    <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            PERUMOTOR
+        </div>
+        <div class="user-info">
+            <span class="user-greeting" id="saludo">Cargando...</span>
+            <button id="btnLogout" class="logout-btn" style="
+                background: none;
+                border: none;
+                color: white;
+                cursor: pointer;
+                font-size: 14px;
+                text-decoration: none;
+                padding: 8px 12px;
+            ">
+                🚪 Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="title-section">
+            <h1 class="main-title">Panel Perumotor - Asesor Mecánico</h1>
+            <p class="subtitle">Administra usuarios y accesos del sistema.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="/html/conversacion.html" class="dashboard-card conversacion">
+                <div class="card-icon">💬</div>
+                <h3 class="card-title">Conversación recientes</h3>
+                <p class="card-subtitle">Cotrol de Seguimiento</p>
+            </a>    
+            <a href="/html/usuario.html" class="dashboard-card usuarios">
+                <div class="card-icon">👥</div>
+                <h3 class="card-title">Gestión de usuarios</h3>
+                <p class="card-subtitle">Roles & permisos</p>
+            </a>
+            <a href="/html/dashboard.html" class="dashboard-card estadisticas">
+                <div class="card-icon">📊</div>
+                <h3 class="card-title">Estadísticas</h3>
+                <p class="card-subtitle">Métricas del sistema</p>
+            </a>
+        </div>
+        
+        <a href="/html/index.html" class="btn-bot" title="Abrir bot">🤖</a>
+    </main>
+
+    <script>
+        // VERIFICAR SI ESTÁ LOGUEADO
+        async function verificarAutenticacion() {
+            try {
+                const response = await fetch('/api/user-info');
+                if (!response.ok) {
+                    window.location.replace('/html/login.html');
+                    return null;
+                }
+                const data = await response.json();
+                return data.user;
+            } catch (error) {
+                window.location.replace('/html/login.html');
+                return null;
+            }
+        }
+
+        // CARGAR DATOS DEL USUARIO
+        async function cargarUsuario() {
+            const usuario = await verificarAutenticacion();
+            if (!usuario) return;
+            document.getElementById('saludo').textContent = `Bienvenido, ${usuario.nombre}`;
+        }
+
+        // LOGOUT SEGURO
+        document.getElementById('btnLogout').addEventListener('click', async function() {
+            if (!confirm('¿Estás seguro de cerrar sesión?')) return;
+            try {
+                await fetch('/api/usuarios/logout', { method: 'POST' });
+                window.location.replace('/html/login.html');
+            } catch (error) {
+                window.location.replace('/html/login.html');
+            }
+        });
+
+        // INICIAR
+        cargarUsuario();
+    </script>
+</body>
+</html>
